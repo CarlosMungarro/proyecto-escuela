@@ -9,101 +9,122 @@
   <h1>Proyecto Escuela</h1>
 
   <!-- Menú principal -->
-  <div id="menuBotones" class="menu">
-    <button id="GestionarAlumnos" onclick="mostrarSeccion('alumnos')">Gestionar alumnos</button>
-    <button id="GestionarAlumnos"onclick="mostrarSeccion('carreras')">Gestionar carreras</button>
-    <button id="GestionarAlumnos"onclick="mostrarSeccion('asignar')">Asignar alumno a carrera</button>
-    <button id="GestionarAlumnos"onclick="mostrarSeccion('listarAlumnos')">Listar alumnos</button>
-    <button id="GestionarAlumnos"onclick="mostrarSeccion('listarCarreras')">Listar carreras</button>
+  <div class="menuBotones" class="menu">
+    <button class="BotonesMenu"  onclick="mostrarSeccion('alumnos')">Gestionar alumnos</button>
+    <button class="BotonesMenu" onclick="mostrarSeccion('carreras')">Gestionar carreras</button>
+    <button class="BotonesMenu" onclick="mostrarSeccion('asignar')">Asignar alumno a carrera</button>
+    <button class="BotonesMenu" onclick="mostrarSeccion('listarAlumnos')">Listar alumnos</button>
+    <button class="BotonesMenu" onclick="mostrarSeccion('listarCarreras')">Listar carreras</button>
   </div>
 
   <!-- Sección: alumnos -->
-  <div id="alumnos" class="section">
+  <div class="section"id="alumnos" >
     <h2>Gestionar alumnos</h2>
-    <div class="submenu">
-      <button onclick="mostrarSubseccion('alumnosAgregar')">Agregar</button>
-      <button onclick="mostrarSubseccion('alumnosActualizar')">Actualizar</button>
-      <button onclick="mostrarSubseccion('alumnosEliminar')">Eliminar</button>
+    <div class="submenu" >
+      <button class="Botones_sub" id="
+      "onclick="mostrarSubseccion('alumnosAgregar')">Agregar</button>
+      <button class="Botones_sub" onclick="mostrarSubseccion('alumnosActualizar')">Actualizar</button>
+      <button class="Botones_sub" onclick="mostrarSubseccion('alumnosEliminar')">Eliminar</button>
     </div>
 
     <!-- Subopciones -->
     <div id="alumnosAgregar" class="subsection">
-      <h3>Agregar alumno</h3>
-      <input type="text" id="alumnoNombre" placeholder="Nombre del alumno">
-      <button onclick="agregarAlumno()">Agregar</button>
-      <div id="alumnosResultado"></div>
+      <div class="Alumnos_add">
+        <h3>Agregar alumno</h3>
+        <input  type="text" id="alumnoNombre" placeholder="Nombre del alumno">
+        <button class="Btn_agregarA"onclick="agregarAlumno()">Agregar</button>
+        <div id="alumnosResultado"></div>
+      </div>
     </div>
 
     <div id="alumnosActualizar" class="subsection">
-      <h3>Actualizar alumno</h3>
-      <input type="number" id="alumnoIdUpdate" placeholder="ID Alumno">
-      <input type="text" id="alumnoNombreUpdate" placeholder="Nuevo nombre">
-      <button onclick="actualizarAlumno()">Actualizar</button>
+      <div class="actualizarMenu">
+        <h3>Actualizar alumno</h3>
+        <input type="number" id="alumnoIdUpdate" placeholder="ID Alumno">
+        <input type="text" id="alumnoNombreUpdate" placeholder="Nuevo nombre">
+        <button class=Btn_actualizar onclick="actualizarAlumno()">Actualizar</button>
       <div id="alumnosResultado"></div>
+    </div>
     </div>
 
     <div id="alumnosEliminar" class="subsection">
-      <h3>Eliminar alumno</h3>
-      <input type="number" id="alumnoIdDelete" placeholder="ID Alumno">
-      <button onclick="eliminarAlumno()">Eliminar</button>
-      <div id="alumnosResultado"></div>
+      <div class="Menu_eliminar">
+        <h3>Eliminar alumno</h3>
+        <input type="number" id="alumnoIdDelete" placeholder="ID Alumno">
+        <button class=Btn_actualizar onclick="eliminarAlumno()">Eliminar</button>
+        <div id="alumnosResultado"></div>
+      </div>
     </div>
   </div>
 
   <!-- Sección: carreras -->
   <div id="carreras" class="section">
-    <h2>Gestionar carreras</h2>
-    <div class="submenu">
-      <button onclick="mostrarSubseccion('carrerasAgregar')">Agregar</button>
-      <button onclick="mostrarSubseccion('carrerasActualizar')">Actualizar</button>
-      <button onclick="mostrarSubseccion('carrerasEliminar')">Eliminar</button>
+    <div class="Menu_carreras">
+      <h2>Gestionar carreras</h2>
+      <div class="submenu">
+        <button class=Btn_actualizar onclick="mostrarSubseccion('carrerasAgregar')">Agregar</button>
+        <button class=Btn_actualizar onclick="mostrarSubseccion('carrerasActualizar')">Actualizar</button>
+        <button class=Btn_actualizar onclick="mostrarSubseccion('carrerasEliminar')">Eliminar</button>
+    </div>
     </div>
 
     <!-- Subopciones -->
     <div id="carrerasAgregar" class="subsection">
-      <h3>Agregar carrera</h3>
-      <input type="text" id="carreraNombre" placeholder="Nombre de la carrera">
-      <button onclick="agregarCarrera()">Agregar</button>
-      <div id="carrerasResultado"></div>
+      <div class="menuC_add">
+        <h3>Agregar carrera</h3>
+        <input type="text" id="carreraNombre" placeholder="Nombre de la carrera">
+        <button onclick="agregarCarrera()">Agregar</button>
+        <div id="carrerasResultado"></div>
+    </div>
     </div>
 
     <div id="carrerasActualizar" class="subsection">
-      <h3>Actualizar carrera</h3>
-      <input type="number" id="carreraIdUpdate" placeholder="ID Carrera">
-      <input type="text" id="carreraNombreUpdate" placeholder="Nuevo nombre">
-      <button onclick="actualizarCarrera()">Actualizar</button>
-      <div id="carrerasResultado"></div>
+      <div class="Menu_update">
+        <h3>Actualizar carrera</h3>
+        <input type="number" id="carreraIdUpdate" placeholder="ID Carrera">
+        <input type="text" id="carreraNombreUpdate" placeholder="Nuevo nombre">
+        <button onclick="actualizarCarrera()">Actualizar</button>
+        <div id="carrerasResultado"></div>
+      </div>
     </div>
 
     <div id="carrerasEliminar" class="subsection">
-      <h3>Eliminar carrera</h3>
-      <input type="number" id="carreraIdDelete" placeholder="ID Carrera">
-      <button onclick="eliminarCarrera()">Eliminar</button>
-      <div id="carrerasResultado"></div>
+      <div class="Eliminar_menu">
+        <h3>Eliminar carrera</h3>
+        <input type="number" id="carreraIdDelete" placeholder="ID Carrera">
+        <button onclick="eliminarCarrera()">Eliminar</button>
+        <div id="carrerasResultado"></div>
+      </div>
     </div>
   </div>
 
   <!-- Sección: asignación -->
   <div id="asignar" class="section">
-    <h2>Asignar alumno a carrera</h2>
-    <input type="number" id="alumnoId" placeholder="ID Alumno">
-    <input type="number" id="carreraId" placeholder="ID Carrera">
-    <button onclick="asignarAlumnoCarrera()">Asignar</button>
-    <div id="asignarResultado"></div>
+    <div class="Menu_asignar">
+      <h2>Asignar alumno a carrera</h2>
+      <input type="number" id="alumnoId" placeholder="ID Alumno">
+      <input type="number" id="carreraId" placeholder="ID Carrera">
+      <button onclick="asignarAlumnoCarrera()">Asignar</button>
+      <div id="asignarResultado"></div>
+    </div>
   </div>
 
   <!-- Sección: listar alumnos -->
   <div id="listarAlumnos" class="section">
-    <h2>Lista de alumnos</h2>
-    <button onclick="listarAlumnos()">Actualizar lista</button>
-    <ul id="listaAlumnos"></ul>
+    <div class="Menu_listarA"> 
+      <h2>Lista de alumnos</h2>
+      <button onclick="listarAlumnos()">Actualizar lista</button>
+      <ul id="listaAlumnos"></ul>
+   </div>
   </div>
 
   <!-- Sección: listar carreras -->
   <div id="listarCarreras" class="section">
-    <h2>Lista de carreras</h2>
-    <button onclick="listarCarreras()">Actualizar lista</button>
-    <ul id="listaCarreras"></ul>
+    <div class="MenuL_carreras">
+      <h2>Lista de carreras</h2>
+      <button onclick="listarCarreras()">Actualizar lista</button>
+      <ul id="listaCarreras"></ul>
+    </div>
   </div>
 
   <script src="script.js"></script>

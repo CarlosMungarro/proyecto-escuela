@@ -11,13 +11,13 @@ background-image: url("/proyecto-escuela/pagina/imagenes/backG.jpg");
 
 }
   
-#menuBotones{
+.menuBotones{
   
   display: flex;
   justify-content: center;
 }
 
-#GestionarAlumnos{
+.BotonesMenu{
 
  position: relative;
  display: inline-block;
@@ -39,8 +39,171 @@ background-image: url("/proyecto-escuela/pagina/imagenes/backG.jpg");
  -webkit-transform: translate(0, 0.25em);
  transform: translate(0, 0.25em);
 }
+.Alumnos_add{
 
+  display: flex;
+  justify-content: center;
+  flex-direction: column; /* Apila los elementos verticalmente */
+  align-items: center;
+  margin-bottom: 20px;
+}
+#alumnoNombre{
+  display: block;
+  width: 15%;
+  margin-bottom: 10px;
+}
+h3{
+  margin-top: 20px;
+}
 h1{
 
     text-align: center;
+    
+}
+h2{
+
+  text-align: center;
+   padding-top: 30px;
+}
+.submenu{
+
+display: flex;
+justify-content: center;
+  
+}
+
+.Botones_sub{
+
+ position: relative;
+ display: inline-block;
+ cursor: pointer;
+ outline: none;
+ border: 0;
+ vertical-align: middle;
+ text-decoration: none;
+ font-family: inherit;
+ font-size: 15px;
+-webkit-box-shadow: 0 0 0 2px #1db5b5 0 0.625em 0 0 #1db5b5;
+ box-shadow: 0 0 0 2px #1db5b5, 0 0.625em 0 0 #1db5b5;
+ -webkit-transform: translate3d(0, 0.75em, -1em);
+ transform: translate3d(0, 0.75em, -1em);
+ transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), box-shadow 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-box-shadow 150ms cubic-bezier(0, 0, 0.58, 1);
+}
+
+.Menu_asignar{
+
+  display: flex;
+  justify-content: center;
+  flex-direction: column; 
+  align-items: center;
+  margin-bottom: 20px
+
+}
+
+.Btn_agregarA{
+
+ position: relative;
+ display: inline-block;
+ cursor: pointer;
+ outline: none;
+ border: 0;
+ vertical-align: middle;
+ text-decoration: none;
+ font-family: inherit;
+ font-size: 15px;
+-webkit-box-shadow: 0 0 0 2px #1db5b5 0 0.625em 0 0 #1db5b5;
+ box-shadow: 0 0 0 2px #1db5b5, 0 0.625em 0 0 #1db5b5;
+ -webkit-transform: translate3d(0, 0.75em, -1em);
+ transform: translate3d(0, 0.75em, -1em);
+ transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), box-shadow 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-box-shadow 150ms cubic-bezier(0, 0, 0.58, 1);
+}
+
+.actualizarMenu{
+
+  display: flex;
+  justify-content: center;
+  flex-direction: column; 
+  align-items: center;
+  margin-bottom: 20px;
+
+
+}
+.Btn_actualizar{
+
+position: relative;
+ display: inline-block;
+ cursor: pointer;
+ outline: none;
+ border: 0;
+ vertical-align: middle;
+ text-decoration: none;
+ font-family: inherit;
+ font-size: 15px;
+-webkit-box-shadow: 0 0 0 2px #1db5b5 0 0.625em 0 0 #1db5b5;
+ box-shadow: 0 0 0 2px #1db5b5, 0 0.625em 0 0 #1db5b5;
+ -webkit-transform: translate3d(0, 0.75em, -1em);
+ transform: translate3d(0, 0.75em, -1em);
+ transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), box-shadow 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-box-shadow 150ms cubic-bezier(0, 0, 0.58, 1);
+
+}
+.Menu_eliminar{
+
+  display: flex;
+  justify-content: center;
+  flex-direction: column; 
+  align-items: center;
+  margin-bottom: 20px
+}
+
+.Menu_carreras{
+
+  display: flex;
+  justify-content: center;
+  flex-direction: column; 
+  align-items: center;
+  margin-bottom: 20px 
+
+}
+
+.menuC_add{
+
+  display: flex;
+  justify-content: center;
+  flex-direction: column; 
+  align-items: center;
+  margin-bottom: 20px
+
+}
+.Menu_update{
+  display: flex;
+  justify-content: center;
+  flex-direction: column; 
+  align-items: center;
+  margin-bottom: 20px
+
+}
+
+.Eliminar_menu{
+
+  display: flex;
+  justify-content: center;
+  flex-direction: column; 
+  align-items: center;
+  margin-bottom: 20px
+
+}
+.Menu_listarA{
+  display: flex;
+  justify-content: center;
+  flex-direction: column; 
+  align-items: center;
+  margin-bottom: 20px
+}
+
+.MenuL_carreras{
+  display: flex;
+  justify-content: center;
+  flex-direction: column; 
+  align-items: center;
+  margin-bottom: 20px
 }
