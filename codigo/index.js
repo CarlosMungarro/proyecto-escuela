@@ -15,6 +15,7 @@ app.use("/api/alumnos", alumnosRouter);
 app.use("/api/carreras", carrerasRouter);
 app.use("/api/asignar", asignarRouter);
 
+// Servir HTML, JS, CSS desde la carpeta 'pagina'
 app.use(express.static(path.join(__dirname, "..", "pagina")));
 
 // Ruta principal

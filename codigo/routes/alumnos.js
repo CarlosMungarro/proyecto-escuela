@@ -1,51 +1,37 @@
 const express = require("express");
 const router = express.Router();
-const { Alumno, Carrera } = require("../models");
+const db = require("../db");
 
-// Listar alumnos con su carrera
+// Listar alumnos
 router.get("/", async (req, res) => {
-  try {
-    const alumnos = await Alumno.findAll({
-      include: { model: Carrera, as: "carrera" }
-    });
-    res.json(alumnos);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
+  const [rows] = await db.query(`
+    SELECT alumno.id, alumno.nombre, carrera.nombre AS carrera
+    FROM alumno
+    LEFT JOIN carrera ON alumno.id_carrera = carrera.id
+  `);
+  res.json(rows);
 });
 
 // Agregar alumno
 router.post("/", async (req, res) => {
-  try {
-    const { nombre, id_carrera } = req.body;
-    await Alumno.create({ nombre, id_carrera });
-    res.json({ msg: "Alumno agregado" });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
+  const { nombre, id_carrera } = req.body;
+  await db.query("INSERT INTO alumno (nombre, id_carrera) VALUES (?, ?)", [nombre, id_carrera]);
+  res.json({ msg: "Alumno agregado" });
 });
 
 // Actualizar alumno
 router.put("/:id", async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { nombre, id_carrera } = req.body;
-    await Alumno.update({ nombre, id_carrera }, { where: { id } });
-    res.json({ msg: "Alumno actualizado" });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
+  const { id } = req.params;
+  const { nombre, id_carrera } = req.body;
+  await db.query("UPDATE alumno SET nombre=?, id_carrera=? WHERE id=?", [nombre, id_carrera, id]);
+  res.json({ msg: "Alumno actualizado" });
 });
 
 // Eliminar alumno
 router.delete("/:id", async (req, res) => {
-  try {
-    const { id } = req.params;
-    await Alumno.destroy({ where: { id } });
-    res.json({ msg: "Alumno eliminado" });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
+  const { id } = req.params;
+  await db.query("DELETE FROM alumno WHERE id=?", [id]);
+  res.json({ msg: "Alumno eliminado" });
 });
 
 module.exports = router;
