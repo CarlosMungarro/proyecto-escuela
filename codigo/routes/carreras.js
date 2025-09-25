@@ -1,33 +1,49 @@
 const express = require("express");
 const router = express.Router();
-const db = require("../db");
+const { Carrera } = require("../models");
 
 // Listar carreras
 router.get("/", async (req, res) => {
-  const [rows] = await db.query("SELECT * FROM carrera");
-  res.json(rows);
+  try {
+    const carreras = await Carrera.findAll();
+    res.json(carreras);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // Agregar carrera
 router.post("/", async (req, res) => {
-  const { nombre } = req.body;
-  await db.query("INSERT INTO carrera (nombre) VALUES (?)", [nombre]);
-  res.json({ msg: "Carrera agregada" });
+  try {
+    const { nombre } = req.body;
+    await Carrera.create({ nombre });
+    res.json({ msg: "Carrera agregada" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // Actualizar carrera
 router.put("/:id", async (req, res) => {
-  const { id } = req.params;
-  const { nombre } = req.body;
-  await db.query("UPDATE carrera SET nombre=? WHERE id=?", [nombre, id]);
-  res.json({ msg: "Carrera actualizada" });
+  try {
+    const { id } = req.params;
+    const { nombre } = req.body;
+    await Carrera.update({ nombre }, { where: { id } });
+    res.json({ msg: "Carrera actualizada" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // Eliminar carrera
 router.delete("/:id", async (req, res) => {
-  const { id } = req.params;
-  await db.query("DELETE FROM carrera WHERE id=?", [id]);
-  res.json({ msg: "Carrera eliminada" });
+  try {
+    const { id } = req.params;
+    await Carrera.destroy({ where: { id } });
+    res.json({ msg: "Carrera eliminada" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 module.exports = router;

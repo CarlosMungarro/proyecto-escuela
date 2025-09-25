@@ -3,7 +3,7 @@ const mysql = require("mysql2/promise");
 const pool = mysql.createPool({
   host: "localhost",
   user: "root",      // tu usuario
-  password: "Alonso181437",  // tu contraseña
+  password: "1234",  // tu contraseña
   database: "escuela"
 });
 

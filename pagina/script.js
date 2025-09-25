@@ -61,7 +61,7 @@ async function listarAlumnos() {
   lista.innerHTML = "";
   datos.forEach(a => {
     const li = document.createElement("li");
-    li.textContent = `${a.id} - ${a.nombre} (Carrera: ${a.carrera ?? "Sin asignar"})`;
+   li.textContent = `${a.id} - ${a.nombre} (Carrera: ${a.carrera ? a.carrera.nombre : "Sin asignar"})`;
     lista.appendChild(li);
   });
 }
